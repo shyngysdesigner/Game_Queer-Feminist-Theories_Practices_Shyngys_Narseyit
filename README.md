@@ -1,0 +1,1 @@
+# Game_Queer-Feminist-Theories_Practices_Shyngys_Narseyit
