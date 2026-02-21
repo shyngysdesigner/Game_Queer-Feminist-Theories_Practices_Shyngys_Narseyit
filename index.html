@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>Curdled Interfaces: RPG Exploration</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Background Ambient Video/Image Element -->
+        <div id="ambient-bg" class="ambient-bg"></div>
+
+        <!-- System Top Bar -->
+        <header class="ps5-top-bar">
+            <div class="user-profile">
+                <div class="avatar"></div>
+                <div class="user-details">
+                    <span id="ui-name">Guest</span>
+                    <span id="ui-pronouns" class="pronouns">They/Them</span>
+                </div>
+            </div>
+            <div class="system-status">
+                <div class="stat">
+                    <span>INSIGHTS GATHERED</span>
+                    <span id="sources-count" style="font-size: 1.2rem; margin-top: 4px;">0 / 5</span>
+                </div>
+                <div class="time" id="clock">15:59</div>
+            </div>
+        </header>
+
+        <!-- Screen 1: Character Creation -->
+        <section id="screen-creation" class="screen active">
+            <div class="creation-modal">
+                <h1>Welcome to the Campus</h1>
+                <p>Initialize your identity parameters.</p>
+                <div class="forms">
+                    <input type="text" id="player-name" placeholder="Enter Name">
+                    <input type="text" id="player-pronouns" placeholder="Enter Pronouns (e.g. they/them)">
+                </div>
+                <button id="btn-start" class="ps5-btn primary">Log In</button>
+            </div>
+        </section>
+
+        <!-- Screen 2: RPG Map Exploration -->
+        <section id="screen-map" class="screen">
+            <div class="map-wrapper">
+                <canvas id="game-canvas" width="800" height="600"></canvas>
+                <div class="map-controls glass">
+                    <p>🕹️ <strong>Move:</strong> W, A, S, D or Arrow Keys</p>
+                    <p>⚡ <strong>Interact:</strong> Walk into glowing subjects</p>
+                    <p>🧭 <strong>Note:</strong> There are no "wrong" answers. Make your own path.</p>
+                    <button id="btn-inventory" class="ps5-btn secondary" style="margin-top: 1rem; width: 100%;">View
+                        Your Path</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 3: Encounter -->
+        <section id="screen-encounter" class="screen">
+            <div class="encounter-layout">
+                <!-- Visual Character Portrait -->
+                <div class="character-stage">
+                    <div class="character-aura" id="char-aura"></div>
+                    <div class="character-face" id="char-face">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+
+                <!-- Dialogue & Choices -->
+                <div class="dialogue-panel glass">
+                    <h3 id="encounter-title">Encounter Title</h3>
+                    <p id="encounter-desc">Description of the encounter...</p>
+
+                    <div id="feedback-msg" class="feedback"></div>
+
+                    <div id="encounter-choices" class="choices-list">
+                        <!-- Choices injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 4: Breakout Game -->
+        <section id="screen-game2" class="screen">
+            <div class="map-wrapper" style="flex-direction: column;">
+                <h2 style="font-size: 2.5rem; font-weight: 300; margin-bottom: 0.5rem; color: var(--pw-pink)">Module 2:
+                    Shattering the Bricks</h2>
+                <p
+                    style="color: var(--ps5-subtext); margin-bottom: 1.5rem; text-align: center; max-width: 800px; font-size: 1.1rem; line-height: 1.5;">
+                    "A brick wall is what you come up against when you try to change an institution." - Sara Ahmed.<br>
+                    Use the <em>Disruptive Question</em> (the orb) and the <em>Killjoy</em> (your paddle) to shatter the
+                    monolithic institutional blocks.
+                </p>
+                <div style="position: relative;">
+                    <canvas id="breakout-canvas" width="800" height="500"
+                        style="background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; box-shadow: 0 0 30px rgba(0,0,0,0.8);"></canvas>
+                    <div id="breakout-feedback" class="feedback hidden"
+                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;">
+                    </div>
+                </div>
+                <div class="map-controls glass"
+                    style="margin-top: 1rem; text-align: center; max-width: 800px; width: 100%; padding: 1.5rem;">
+                    <p style="margin:0;">🕹️ <strong>Move Paddle:</strong> A / D or Left / Right Arrows</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 5: Curdling Connection puzzle -->
+        <section id="screen-game3" class="screen">
+            <div class="map-wrapper" style="flex-direction: column;">
+                <h2 style="font-size: 2.5rem; font-weight: 300; margin-bottom: 0.5rem; color: #4ade80;">Module 3:
+                    Curdling Impurity</h2>
+                <p
+                    style="color: var(--ps5-subtext); margin-bottom: 1.5rem; text-align: center; max-width: 800px; font-size: 1.1rem; line-height: 1.5;">
+                    "Curdling is a practice against the colonial logic of separation and purity." - María Lugones.<br>
+                    Click on the fragmented identity nodes to draw connections between them. Form a complete, messy,
+                    interconnected coalition network to proceed.
+                </p>
+                <div style="position: relative;">
+                    <canvas id="surv-canvas" width="800" height="500"
+                        style="background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; box-shadow: 0 0 30px rgba(0,0,0,0.8); cursor: crosshair;"></canvas>
+                    <div id="surv-feedback" class="feedback hidden"
+                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;">
+                    </div>
+                </div>
+                <div class="map-controls glass"
+                    style="margin-top: 1rem; text-align: center; max-width: 800px; width: 100%; padding: 1.5rem;">
+                    <p style="margin:0;">🕹️ <strong>Interact:</strong> Click on nodes to draw lines of solidarity.
+                        Connect all nodes!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Overlay -->
+        <div id="overlay-inventory" class="overlay">
+            <div class="glass modal">
+                <h2>Your Journey So Far</h2>
+                <ul id="inventory-list"></ul>
+                <button id="btn-close-inv" class="ps5-btn primary">Close</button>
+            </div>
+        </div>
+
+        <!-- Transition Overlay -->
+        <div id="overlay-transition" class="overlay">
+            <div class="glass modal endgame-modal" style="width: 700px;">
+                <h1 class="glow-text" id="transition-title">Phase Complete</h1>
+                <p style="text-align: left; font-size: 1.1rem; line-height: 1.6; margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.05); border-left: 4px solid var(--ps5-blue); border-radius: 8px;"
+                    id="story-block"></p>
+
+                <div id="transition-timer-wrapper" style="margin: 2rem 0;">
+                    <h3 style="color: var(--ps5-subtext); margin-bottom: 1rem; font-weight: 300;">Next Module Loading
+                        in... <span id="transition-timer"
+                            style="color: white; font-size: 2rem; font-weight: bold; margin: 0 0.5rem;">20</span>s</h3>
+                </div>
+
+                <button id="btn-skip-timer" class="ps5-btn primary"
+                    style="margin-top: 1rem; font-size: 1.1rem; padding: 1.2rem 3rem;">Override Timer & Start
+                    Now</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
